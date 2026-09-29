@@ -1,11 +1,3 @@
-import org.gradle.internal.extensions.stdlib.toDefaultLowerCase
-
-plugins {
-    id("io.github.ben-manes.versions.settings") version "0.58.0"
-}
-
-rootProject.name = "keystoremanager"
-
 // This file is part of Keystore Manager.
 //
 // Keystore Manager is free software: you can redistribute it and/or modify
@@ -22,6 +14,14 @@ rootProject.name = "keystoremanager"
 //
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (c) 2025 Axel Howind (axel@dua3.com)
+
+import org.gradle.internal.extensions.stdlib.toDefaultLowerCase
+
+plugins {
+    id("io.github.ben-manes.versions.settings") version "0.64.0"
+}
+
+rootProject.name = "keystoremanager"
 
 dependencyResolutionManagement {
 
