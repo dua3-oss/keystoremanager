@@ -3,11 +3,11 @@
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :dependencies --write-locks
 biz.aQute.bnd:biz.aQute.bnd.annotation:7.1.0=compileClasspath,testCompileClasspath
-com.dua3.utility:utility-bom:24.9.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.dua3.utility:utility-fx-controls:24.9.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.dua3.utility:utility-fx-icons:24.9.0=nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testRuntimeClasspath
-com.dua3.utility:utility-fx:24.9.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.dua3.utility:utility:24.9.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.dua3.utility:utility-bom:25.2.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.dua3.utility:utility-fx-controls:25.2.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.dua3.utility:utility-fx-icons:25.2.0=nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testRuntimeClasspath
+com.dua3.utility:utility-fx:25.2.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.dua3.utility:utility:25.2.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.github.joniles:rtfparserkit:1.16.0=nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testRuntimeClasspath
 com.github.spotbugs:spotbugs-annotations:4.10.4=spotbugs
 com.github.spotbugs:spotbugs:4.10.4=spotbugs
@@ -27,7 +27,7 @@ org.apache.logging.log4j:log4j-api:2.26.1=compileClasspath,nativeImageClasspath,
 org.apache.logging.log4j:log4j-bom:2.26.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.apache.logging.log4j:log4j-core:2.26.1=spotbugs
 org.apiguardian:apiguardian-api:1.1.2=testCompileClasspath
-org.bouncycastle:bc-jdk18on-bom:1.86.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+org.bouncycastle:bc-jdk18on-bom:1.86.2=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.bouncycastle:bcpkix-jdk18on:1.86=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.bouncycastle:bcprov-jdk18on:1.86=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.bouncycastle:bcutil-jdk18on:1.86=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
@@ -61,6 +61,7 @@ org.ow2.asm:asm-commons:9.10.1=spotbugs
 org.ow2.asm:asm-tree:9.10.1=spotbugs
 org.ow2.asm:asm-util:9.10.1=spotbugs
 org.ow2.asm:asm:9.10.1=spotbugs
+org.slb4j:slb4j-bom:0.14.1=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.slb4j:slb4j:0.14.0=compileClasspath,nativeImageClasspath,nativeImageTestClasspath,nativeImageTestClasspathInternal,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.slf4j:slf4j-api:2.0.17=spotbugsSlf4j
 org.slf4j:slf4j-api:2.0.18=spotbugs

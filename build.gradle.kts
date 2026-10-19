@@ -766,6 +766,7 @@ dependencies {
     implementation(rootProject.libs.dua3.utility)
     implementation(rootProject.libs.dua3.utility.fx)
 
+    implementation(platform(rootProject.libs.slb4j.bom))
     implementation(rootProject.libs.slb4j)
 
     // JUnit
