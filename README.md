@@ -43,13 +43,13 @@ If JavaFX is not available at runtime, the `verifyJavaFxSetup` task will fail wi
 macOS Release Signing
 ---------------------
 
-For a signed local macOS build, place the following values in the ignored
-`.secrets.env` file: `MAC_DEV_SIGN_IDENTITY`, `MAC_DEV_SIGN_CERT_P12` (Base64
-PKCS#12), and `MAC_DEV_SIGN_CERT_PASSWORD`. Gradle imports the certificate into
-an ephemeral build keychain before `jpackage` runs.
+For a signed local macOS build, set the `MAC_DEV_SIGN_IDENTITY`,
+`MAC_DEV_SIGN_CERT_P12` (Base64 PKCS#12), and `MAC_DEV_SIGN_CERT_PASSWORD`
+environment variables. Gradle imports the certificate into an ephemeral build
+keychain before `jpackage` runs.
 
 For non-snapshot versions, the same task also notarizes and staples every DMG
-in `build/distributions`. This requires `APPLE_NOTARY_KEY_ID`,
+in `build/distributions`. Set the environment variables `APPLE_NOTARY_KEY_ID`,
 `APPLE_NOTARY_ISSUER_ID`, and `APPLE_NOTARY_KEY_P8` (Base64 API key data).
 
 ```
@@ -74,9 +74,8 @@ languages during analysis.
 
 First reserve the application name in Partner Center, then copy the **Package/
 Identity/Name** and **Package/Identity/Publisher** values exactly as shown
-there. The publisher must be the complete X.500 distinguished name, normally
-`CN=<publisher ID>`; it is not the publisher display name. Add these to the
-ignored `.secrets.env` file for a local build:
+there. Use the complete X.500 distinguished name for the publisher, normally
+`CN=<publisher ID>`. Set the following environment variables for a local build.
 
 ```
 MS_STORE_IDENTITY_NAME=<Partner Center package identity name>

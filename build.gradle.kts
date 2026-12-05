@@ -50,25 +50,7 @@ val packagingVersion = resolvedProjectVersion
     .replace(Regex("[-.]\\w*(SNAPSHOT|ALPHA|BETA|RC).*", RegexOption.IGNORE_CASE), "")
     .ifBlank { "0.0.0" }
 
-/**
- * Loads uncommitted release credentials for local builds. Environment variables
- * take precedence, so the same names can be supplied as GitHub Actions secrets.
- */
-fun loadSecrets(file: File): Map<String, String> = buildMap {
-    if (!file.isFile) return@buildMap
-    file.forEachLine { line ->
-        val trimmed = line.trim()
-        if (trimmed.isEmpty() || trimmed.startsWith("#")) return@forEachLine
-        val separator = trimmed.indexOf('=')
-        if (separator <= 0) return@forEachLine
-        val key = trimmed.substring(0, separator).trim()
-        val value = trimmed.substring(separator + 1).trim().removeSurrounding("\"").removeSurrounding("'")
-        if (key.isNotEmpty()) put(key, value)
-    }
-}
-
-val localSecrets = loadSecrets(rootProject.file(".secrets.env"))
-fun releaseSecret(name: String): String? = (providers.environmentVariable(name).orNull ?: localSecrets[name])
+fun releaseSecret(name: String): String? = providers.environmentVariable(name).orNull
     ?.trim()
     ?.removeSurrounding("\"")
     ?.removeSurrounding("'")
@@ -106,8 +88,7 @@ object Meta {
 /////////////////////////////////////////////////////////////////////////////
 
 // Keep JReleaser anchored at the repository root when its release tasks are
-// invoked from CI or a local checkout. The token is intentionally supplied at
-// execution time, never from the repository or .secrets.env.
+// invoked from CI or a local checkout. Supply the token through the environment.
 jreleaser {
     gitRootSearch.set(true)
     release {
@@ -208,8 +189,6 @@ jlink {
             installerOptions = listOf("--icon", iconFile.absolutePath)
         }
 
-        // macOS signing credentials may come from .secrets.env for a local
-        // release or from same-named GitHub Actions organization secrets.
         if (os.isMacOsX && !macSigningIdentity.isNullOrBlank()) {
             // Sign the app image as well as the enclosing DMG. Supplying this
             // only as an installer option can leave the .app with an ad-hoc
