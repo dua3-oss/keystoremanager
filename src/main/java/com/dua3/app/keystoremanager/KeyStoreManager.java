@@ -130,7 +130,7 @@ public class KeyStoreManager extends Application {
                         Controls.menuItem().text(I18N.get("dua3.keystoremanager.manager.menu.tools.validate_pem")).action(this::verifyPem).build()
                 )
         );
-        menuBar.setUseSystemMenuBar(true);
+        Controls.useSystemMenuBar(menuBar, true);
 
         // Use a BorderPane so the MenuBar can sit at the top and the TabPane in the center
         BorderPane root = new BorderPane();
