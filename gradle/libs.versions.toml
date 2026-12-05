@@ -8,7 +8,7 @@ bouncycastle = "1.87"
 dua3-utility = "26.0.0"
 ikonli = "12.4.0"
 jspecify = "1.0.1"
-junit-bom = "6.1.5"
+junit-bom = "6.1.3"
 log4j-bom = "2.26.1"
 slb4j = "0.16.0"
 
