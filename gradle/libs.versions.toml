@@ -1,6 +1,7 @@
 [versions]
 projectVersion = "1.0.15"
-jdk = "25"
+jdkVersion = "27"
+javaVersion = "25"
 
 atlantafx = "3.0.0"
 bouncycastle = "1.87"

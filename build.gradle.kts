@@ -109,11 +109,28 @@ application {
     applicationDefaultJvmArgs = listOf("--enable-native-access=javafx.graphics,ALL-UNNAMED")
 }
 
+val isWindowsArm = org.gradle.internal.os.OperatingSystem.current().isWindows &&
+    System.getProperty("os.arch").toDefaultLowerCase() in setOf("aarch64", "arm64")
+
+jdk {
+    version = libs.versions.jdkVersion.get().toInt()
+    langVersion = libs.versions.javaVersion.get().toInt()
+    javaFxBundled = true
+
+    // The JavaFX-bundled Native Image Kit uses JDK 25 and is unavailable on Windows ARM.
+    if (!isWindowsArm) {
+        overrides.create("native") {
+            version = libs.versions.javaVersion.get().toInt()
+            nativeImageCapable = true
+        }
+    }
+}
+
 graalvmNative {
     binaries {
         all {
             resources.autodetect()
-            this.javaLauncher = jdk.getJavaLauncher(project)
+            javaLauncher = if (isWindowsArm) jdk.getJavaLauncher(project) else jdk.getJavaLauncher(project, "native")
         }
         named("main") {
             imageName.set("keystoremanager")
@@ -141,6 +158,8 @@ jlink {
         "--strip-debug",
         "--no-header-files",
         "--no-man-pages",
+        // Ikonli's shared OSGi resource directory conflicts in the linked image.
+        "--exclude-resources", "glob:**/OSGI-INF/**",
         // required because some dependencies (e.g., BouncyCastle PKIX) ship as signed modular JARs
         "--ignore-signing-information"
     )
@@ -433,15 +452,6 @@ fun isDevelopmentVersion(versionString: String): Boolean {
 
 val isReleaseVersion = !isDevelopmentVersion(project.version.toString())
 val isSnapshot = project.version.toString().toDefaultLowerCase().contains("snapshot")
-val isWindowsArm = org.gradle.internal.os.OperatingSystem.current().isWindows &&
-    System.getProperty("os.arch").toDefaultLowerCase() in setOf("aarch64", "arm64")
-
-jdk {
-    version = rootProject.libs.versions.jdk.get()
-    javaFxBundled = true
-    // The Native Image Kit is not available for Windows ARM.
-    nativeImageCapable = !isWindowsArm
-}
 
 /**
  * Packages the Windows jpackage app image as an unsigned MSIX for Microsoft
@@ -787,11 +797,22 @@ tasks.compileJava {
     options.encoding = "UTF-8"
     options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:-module"))
     options.javaModuleVersion.set(provider { project.version as String })
-    options.release.set(java.targetCompatibility.majorVersion.toInt())
 }
 tasks.compileTestJava {
     options.encoding = "UTF-8"
 }
+
+// --release excludes JavaFX from the compiler's system modules.
+val javaFxModules = files(jdk.jdkHome.map { home ->
+    home.dir("jmods").asFileTree.matching { include("javafx.*.jmod") }
+})
+tasks.withType<JavaCompile>().configureEach {
+    inputs.files(javaFxModules).withPropertyName("javaFxModules")
+    options.compilerArgumentProviders.add {
+        listOf("--module-path", (javaFxModules + classpath).asPath)
+    }
+}
+
 tasks.javadoc {
     (options as StandardJavadocDocletOptions).apply {
         encoding = "UTF-8"
