@@ -40,7 +40,6 @@ plugins {
     alias(libs.plugins.jlink)
     alias(libs.plugins.jreleaser)
     alias(libs.plugins.test.logger)
-    alias(libs.plugins.spotbugs)
     alias(libs.plugins.cabe)
     alias(libs.plugins.forbiddenapis)
 }
@@ -829,13 +828,6 @@ tasks.withType(de.thetaphi.forbiddenapis.gradle.CheckForbiddenApis::class).confi
 }
 
 // === SPOTBUGS ===
-spotbugs.toolVersion.set(rootProject.libs.versions.spotbugs)
-spotbugs.excludeFilter.set(rootProject.file("spotbugs-exclude.xml"))
-
-tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
-    // SpotBugs is disabled for now (Java 25 / plugin support)
-    enabled = false
-}
 
 /////////////////////////////////////////////////////////////////////////////
 // Add run tasks for each locale
