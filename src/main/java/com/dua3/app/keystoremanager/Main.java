@@ -19,7 +19,6 @@
 package com.dua3.app.keystoremanager;
 
 import com.dua3.utility.i18n.I18N;
-import org.slb4j.SLB4J;
 import com.dua3.utility.fx.FxLauncher;
 
 /**
@@ -28,10 +27,6 @@ import com.dua3.utility.fx.FxLauncher;
  * the KeyStore Manager application.
  */
 public final class Main {
-
-    static {
-        SLB4J.init();
-    }
 
     private Main() {}
 
@@ -47,9 +42,9 @@ public final class Main {
                 args,
                 locale -> I18N.init("dua3.keystoremanager", locale),
                 "dua3.keystoremanager.main.title",
-                I18N.literal("0.0.1"),
+                "dua3.keystoremanager.main.version",
                 "dua3.keystoremanager.main.copyright",
-                I18N.literal("axh@dua3.com"),
+                "dua3.keystoremanager.main.developer.email",
                 "dua3.keystoremanager.main.description"
         );
     }
