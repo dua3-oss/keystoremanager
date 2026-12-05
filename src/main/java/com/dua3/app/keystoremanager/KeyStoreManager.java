@@ -131,13 +131,10 @@ public class KeyStoreManager extends Application {
                         Controls.menuItem().text(I18N.get("dua3.keystoremanager.manager.menu.tools.validate_pem")).action(this::verifyPem).build()
                 )
         );
-        if (Platform.isMacOS()) {
-            menuBar.setUseSystemMenuBar(true);
-            menuBar.setManaged(false);
-        }
 
         // Use a BorderPane so the MenuBar can sit at the top and the TabPane in the center
         BorderPane root = new BorderPane();
+        Controls.useSystemMenuBar(menuBar, true);
         root.setTop(menuBar);
         root.setCenter(tabPane);
 
